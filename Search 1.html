@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Highlighting</title>
+    <style>
+        .highlight {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="searchInput" placeholder="Enter keyword">
+    <button onclick="highlightKeyword()">Highlight</button>
+
+    <div id="content">
+       <p> The Lady on the Rock statue is widely recognised as a symbol of our region, unveiled at the Whakatāne Heads in 1965 as a memorial to the wife of Sir William Sullivan who was a driving force in Whakatāne during the 20th century. The striking bronze statue atop Turuturu Rock lies at the mouth of the Whakatāne River and commemorates the bravery of Wairaka, the daughter of Toroa, captain-navigator of the Mataatua waka.
+    </p>
+    <p>
+When the Mataatua waka first arrived at Whakatāne after making a perilous voyage from Ngāti Awa’s ancestral homeland of Hawaiki 600 years ago, the men left the women alone in the canoe while they went ashore. When the canoe started to drift back to sea, Wairaka defied the tapu that forbade women to handle a canoe and seized the paddle to bring the waka back to shore crying,</p>
+        <p>This is an example paragraph.</p>
+        <p>Another example sentence.</p>
+    </div>
+
+    <script>
+        function highlightKeyword() {
+            const keyword = document.getElementById('searchInput').value.trim();
+            const contentDiv = document.getElementById('content');
+            const contentHTML = contentDiv.innerHTML;
+
+            // Create a regular expression to match the keyword
+            const regex = new RegExp(`\\b${keyword}\\b`, 'gi');
+
+            // Replace the content with highlighted keyword
+            const highlightedHTML = contentHTML.replace(regex, `<span class="highlight">$&</span>`);
+            contentDiv.innerHTML = highlightedHTML;
+        }
+    </script>
+</body>
+</html>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+
